@@ -7,7 +7,9 @@ date: 2026-03-22
 ---
 
 {{< mp4 src="waste-crusher.mp4" >}}
-Playable build: [https://redorange.itch.io/waste-crusher](https://redorange.itch.io/waste-crusher)
+Playable build (free): [https://redorange.itch.io/waste-crusher](https://redorange.itch.io/waste-crusher)
+
+Also on Jampack: [https://jampack.org/games/waste-crusher/](https://jampack.org/games/waste-crusher/) (needs a subscription; same version as the free one on itch.io)
 
 Waste Crusher is a puzzle game where the players work at waste management site and they need to strategically fit waste into a landfill. The game features a tile-based grid where players arrange variety of waste types (normal, metal, toxic, and magnets).
 

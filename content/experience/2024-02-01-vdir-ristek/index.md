@@ -2,7 +2,7 @@
 title: Vice Director of Game Development SIG
 date: 2024-02-01
 description: Ristek Fasilkom UI
-dateRange: Feb-Dec 2024
+dateRange: Feb 2024-Jan 2025
 ---
 
 

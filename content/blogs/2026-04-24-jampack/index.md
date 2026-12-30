@@ -9,7 +9,7 @@ date: 2026-04-24
 
 I am incredibly excited to announce that my recent puzzle project, [Waste Crusher]( {{< ref "/project/2026-03-22-waste-crusher.md" >}} ), has officially been selected to join Jampack, a charity-focused gaming platform supporting Games For Love!
 
-The website is up now up at [https://jampack.org/games/waste-crusher/](https://jampack.org/games/waste-crusher/). Please note that you need to buy subscription in order to play from Jampack's website.
+The website is up now up at [https://jampack.org/games/waste-crusher/](https://jampack.org/games/waste-crusher/). Please note that you need to buy subscription in order to play from Jampack's website. The Jampack version is currently the same as the free one on [itch.io](https://redorange.itch.io/waste-crusher).
 
 ### The Journey
 Waste Crusher started as a project built "under pressure" for a game jam. The goal was to create a tactile, industrial-grade puzzle experience where players don't just find a fit—they manufacture it. Between crushing metal, slicing oversized trash, and strategically burying toxic waste, the game became a challenge of spatial logic and resource management.

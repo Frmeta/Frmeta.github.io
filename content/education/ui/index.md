@@ -1,14 +1,18 @@
 ---
 date : '2022-06-01'
 title : 'Bachelor of Computer Science'
-description : University of Indonesia
-dateRange : 2022-now
+description : Universitas Indonesia
+dateRange : Jul 2022-Jul 2026
 ---
 
 
-GPA 3.93/4.00 (Summa Cumlaude)
+- **Degree:** Bachelor of Computer Science
+- **GPA:** 3.93/4.00 (Summa Cum Laude)
+- **Relevant coursework:** Data Structures & Algorithms, Software Engineering, Databases, Computer Networks, Cloud Computing, Game Development, Computational Geometry, Computer Vision, Deep Learning
 
-## **Transcript**
+Academic transcript available upon request.
+
+## **Courses and grades**
 
 Total: 137 credits.
 

@@ -2,7 +2,7 @@
 title: Member Programmer of Game Development SIG
 date: 2023-02-01
 description: Ristek Fasilkom UI
-dateRange: Feb-Dec 2023
+dateRange: Feb 2023-Jan 2024
 ---
 
 {{< img src="ristek-2023.jpg" width="100%" >}}
