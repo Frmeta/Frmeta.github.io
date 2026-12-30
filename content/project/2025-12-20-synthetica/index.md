@@ -1,7 +1,7 @@
 ---
 
 title: Synthetica
-description: Side-scrolling shooter game with procedurally generated cave systems, top 40 Gimersia 2026
+description: Side-scrolling shooter game with procedurally generated cave systems, top 40 Gimersia 2025
 image: synthetica.png
 
 date: 2025-12-20
