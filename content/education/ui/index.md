@@ -8,11 +8,97 @@ dateRange : 2022-now
 
 GPA 3.93/4.00 (Summa Cumlaude)
 
-Transcript without score:
-{{< pdf src="transcript-certificate.pdf" >}}
+## **Transcript**
 
-Transcript with score:
-{{< pdf src="transcript-sisurat.pdf" >}}
+Total: 137 credits.
+
+### 2022/2023, term 1 (GPA 4.00)
+
+| Course | Credits | Score | Grade |
+|---|---:|---:|:---:|
+| Introduction to Digital Systems | 4 | 105.62 | A |
+| Discrete Mathematics 1 | 3 | 94.79 | A |
+| Calculus 1 | 3 | 103.64 | A |
+| Programming Foundations 1 | 4 | 100.71 | A |
+| English | 2 | N/A | A |
+| Religion | 2 | 88.35 | A |
+
+### 2022/2023, term 2 (GPA 3.93)
+
+| Course | Credits | Score | Grade |
+|---|---:|---:|:---:|
+| Calculus 2 | 3 | 101.75 | A |
+| Introduction to Computer Organization | 3 | 96.86 | A |
+| Discrete Mathematics 2 | 3 | 97.25 | A |
+| Programming Foundations 2 | 4 | 101.48 | A |
+| Statistics & Probability | 3 | 98.84 | A |
+| Integrated Personality Development Skills | 5 | 82.04 | A- |
+
+### 2023/2024, term 1 (GPA 3.95)
+
+| Course | Credits | Score | Grade |
+|---|---:|---:|:---:|
+| Operating Systems | 4 | 91.16 | A |
+| Linear Algebra | 3 | 96.71 | A |
+| Platform Based Programming | 4 | 91.55 | A |
+| Data Structures & Algorithm | 4 | 98.4 | A |
+| Scientific Writing & Research Methodology | 3 | 84.62 | A- |
+
+### 2023/2024, term 2 (GPA 4.00)
+
+| Course | Credits | Score | Grade |
+|---|---:|---:|:---:|
+| Game Development | 3 | N/A | A |
+| Advanced Programming | 4 | 90.24 | A |
+| Automata & Theory of Languages | 4 | 93.62 | A |
+| Numerical Analysis | 3 | 88.13 | A |
+| Human Computer Interaction | 3 | 89.61 | A |
+| Databases | 4 | 89.86 | A |
+
+### 2024/2025, term 1 (GPA 3.88)
+
+| Course | Credits | Score | Grade |
+|---|---:|---:|:---:|
+| Computational Geometry | 3 | 94.8 | A |
+| Software Engineering | 3 | 77.57 | B+ |
+| Algorithms Design & Analysis | 4 | 104.91 | A |
+| Computer Networks | 4 | 93.88 | A |
+| Introduction to AI & Data Science | 4 | 87.14 | A |
+
+### 2024/2025, term 2 (GPA 3.80)
+
+| Course | Credits | Score | Grade |
+|---|---:|---:|:---:|
+| Deep Learning | 4 | 87.92 | A |
+| Internships | 4 | 85.88 | A |
+| Robotics | 3 | 85.02 | A |
+| Cryptography & Information Security | 4 | 98.53 | A |
+| Software Engineering Project | 6 | 76.55 | B+ |
+
+### 2025/2026, term 1 (GPA 3.93)
+
+| Course | Credits | Score | Grade |
+|---|---:|---:|:---:|
+| CS Special Topics | 3 | 98.75 | A |
+| Computer Vision | 3 | 91.04 | A |
+| Cloud Computing | 3 | 96.05 | A |
+| Computer & Society | 3 | 80 | A- |
+
+### 2025/2026, term 2 (GPA 4.00)
+
+| Course | Credits | Score | Grade |
+|---|---:|---:|:---:|
+| Information Retrieval | 4 | 108.57 | A |
+| Final Group Project | 4 | N/A | A |
+
+### Transferred credits
+
+| Program | Credits |
+|---|---:|
+| Independent study: Gemastik 2023 (game development) | 2 |
+| Independent study: Gemastik 2024 (game development) | 4 |
+| Vice Director of Game Development SIG, Ristek Fasilkom UI 2024 | 3 |
+| Summer program at Nanyang Technological University | 3 |
 
 
 ## **Mandatory Courses**
