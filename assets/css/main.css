@@ -126,6 +126,8 @@ nav {
   background-color: var(--color-bg);
   padding: 50px 10px 15px 10px;
   border-bottom: 2px solid var(--color-hover-bg);
+  /* Reaches past the sides, to cover the outlines of pictures and videos scrolling under it */
+  box-shadow: -8px 0 0 var(--color-bg), 8px 0 0 var(--color-bg);
   position: sticky;
   top: 0;
   z-index: 100;
