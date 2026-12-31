@@ -1,0 +1,2 @@
+{{/* Puts art (or art-column) shortcodes side by side. align: end (default) or start. */}}
+<div class="art-row" style="align-items: {{ .Get "align" | default "end" }}">{{ .Inner }}</div>

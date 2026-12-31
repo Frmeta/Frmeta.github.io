@@ -1,0 +1,2 @@
+{{/* Wraps gif-card shortcodes in a row. columns: cards per row on wide screens. */}}
+<div class="gif-grid" style="--columns: {{ .Get "columns" | default "3" }}">{{ .Inner }}</div>

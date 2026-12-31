@@ -1,11 +1,35 @@
 /* color */
 :root {
-  --color-current-tab: rgb(255, 0, 0);
+  color-scheme: light;
+  --color-text: #16161b;
+  --color-text-muted: #404048;
+  --color-icon: #b2abbf; /* close to the background, so tech icons stay quiet */
+  --color-bg: #e4e0ea;
+  --color-surface: #eeebf2;
+  --color-accent: #175200;
+  --color-hover-bg: #c8c1d3;
+  --color-code-bg: #d6d2e0;
+  --social-filter: brightness(0) opacity(0.8); /* the social icons are white files */
+  --frame-label: 35%; /* how much of a GIF's frame color its name keeps */
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --color-text: rgb(219, 218, 218);
-  --color-text-muted: rgba(255, 255, 255, 0.45);
-  --color-bg: #202028;
+  --color-text-muted: rgba(255, 255, 255, 0.55);
+  --color-icon: #554b66;
+  --color-bg: #211b2b;
+  --color-surface: #292235;
   --color-accent: yellowgreen;
-  --color-hover-bg: rgb(45, 49, 58);
+  --color-hover-bg: #3c334b;
+  --color-code-bg: #3d3252;
+  --social-filter: none;
+  --frame-label: 100%;
+}
+
+/* Keep the scrollbar space on short pages, so the navigation never shifts */
+html {
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -13,31 +37,91 @@ body {
 }
 
 .current {
-  color: var(--color-current-tab);
+  color: var(--color-accent);
 }
 
 .site-title {
   color: var(--color-accent);
-  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
 }
 
 @font-face {
-  font-family: 'JetBrains Mono', monospace;
-  src: url('{{ "assets/font/JetBrainsMono-Medium.ttf" | relative_url }}') format('truetype');
-  font-weight: normal;
+  font-family: 'Poppins';
+  src: url('/font/Poppins-Regular.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/font/Poppins-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/font/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/font/JetBrainsMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 body {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
     color: var(--color-text);
     background-color: var(--color-bg);
     
     margin: 0;
 }
 
+@font-face {
+  font-family: 'Jersey 20';
+  src: url('/font/Jersey20-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Pixel type for titles: Jersey 20, also used on the Waste Crusher itch.io page. The rest is Poppins. */
+h1, h2, h3,
+.site-title,
+.project-text .event-title {
+  font-family: 'Jersey 20', 'Poppins', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.page {
+  width: min(100% - 48px, 888px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.page-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 nav {
   width: 100%;
+  box-sizing: border-box;
   
   background-color: var(--color-bg);
   padding: 50px 10px 15px 10px;
@@ -84,11 +168,11 @@ p {
 }
 
 .markdown h2 {
-  font-size: 1.5em;
+  font-size: 2.1em;
 }
 
 .markdown h3 {
-  font-size: 1.25em;
+  font-size: 1.7em;
   text-align: left;
   display: block;
   position: static;
@@ -113,6 +197,22 @@ p {
 
 .markdown li {
   margin-top: 6px;
+}
+
+/* A label sits close to its own list, and further from the list before it */
+.markdown p:has(+ ul, + ol) {
+  margin-top: 24px;
+}
+
+.markdown p + ul,
+.markdown p + ol,
+.markdown :is(h2, h3) + ul,
+.markdown :is(h2, h3) + ol {
+  margin-top: 4px;
+}
+
+.markdown :is(h2, h3) + p {
+  margin-top: 8px;
 }
 .markdown table {
   width: 100%;
@@ -141,14 +241,14 @@ p {
 }
 
 code {
-  background-color: rgb(64, 52, 77);
+  background-color: var(--color-code-bg);
   display: inline-block;
   vertical-align: middle;
 
   padding: 2px 6px;
   border-radius: 4px;
 
-  font-family: "Cascadia Code", "Consolas", "Inconsolata", "Source Code Pro", "Monaco", "Menlo", monospace;
+  font-family: "JetBrains Mono", "Cascadia Code", "Consolas", "Inconsolata", "Source Code Pro", "Monaco", "Menlo", monospace;
   
 }
 
@@ -198,12 +298,12 @@ h3::after {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 50px;
+  gap: 50px 36px;
 }
 
   .project {
     /* background-color: blue; */
-    max-width: 250px;
+    max-width: 270px;
     /* border-radius: 20px; */
     /* box-shadow: 3px 3px 10px rgba(86, 105, 86, 0.5); */
 
@@ -270,6 +370,7 @@ h3::after {
 
       .event-title {
         color: var(--color-accent);
+        font-weight: 700;
       }
 
 
@@ -316,7 +417,7 @@ h3::after {
   height: auto; /* Maintains the original aspect ratio (NO cropping) */
 }
 
-/* 👾 Specific rules for Pixel Art 👾 */
+/* Specific rules for Pixel Art */
 .pixel-art {
   /* Ensures the tiny image expands to at least this size if the container allows */
   /* min-width: 100px;  */
@@ -349,4 +450,929 @@ h3::after {
 
 ul {
   padding-inline-start: 0px;
+}
+
+/* Homepage intro */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 30px 0 10px;
+}
+
+.hero-photo {
+  width: 220px;
+  height: auto;
+  flex-shrink: 0;
+  margin: 0 18px 18px 0;
+  box-shadow: 18px 18px 0 -8px var(--color-bg), 18px 18px 0 0 var(--color-accent);
+}
+
+.hero-socials img {
+  display: block;
+  filter: var(--social-filter);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 64px;
+  line-height: 0.95;
+}
+
+.hero-role {
+  color: var(--color-accent);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.hero-buttons,
+.hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-socials {
+  gap: 20px;
+}
+
+.button {
+  padding: 8px 16px;
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  color: var(--color-accent);
+}
+
+.button-main {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* Game videos: a wide screen in the double frame, with a progress line along its bottom edge */
+.reel {
+  padding-top: 24px;
+}
+
+.reel-screen {
+  position: relative;
+  border: 4px solid var(--frame, var(--color-accent));
+  outline: 3px solid #111;
+  background-color: #111;
+}
+
+.reel-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain; /* never cuts off part of a game */
+}
+
+/* Buttons stay out of the way until the mouse is over the video */
+.reel-button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  filter: drop-shadow(0 0 1px #111) drop-shadow(0 0 3px #111); /* readable on any video */
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .reel-button {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .reel-screen:hover .reel-button,
+  .reel-button:focus-visible,
+  .reel-toggle.is-paused {
+    opacity: 1;
+  }
+}
+
+.reel-button svg {
+  width: 28px;
+  height: 28px;
+}
+
+.reel-previous,
+.reel-next {
+  top: 50%;
+  margin-top: -28px;
+}
+
+.reel-previous {
+  left: 0;
+}
+
+.reel-next {
+  right: 0;
+}
+
+.reel-toggle {
+  right: 0;
+  bottom: 12px; /* above the progress line */
+  color: var(--color-text);
+  filter: none; /* it sits on the fade, so it needs no outline */
+}
+
+.reel-toggle .icon-play,
+.reel-toggle.is-paused .icon-pause {
+  display: none;
+}
+
+.reel-toggle.is-paused .icon-play {
+  display: block;
+}
+
+.reel-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background-color: color-mix(in srgb, var(--color-text) 25%, var(--color-bg));
+  pointer-events: none;
+}
+
+.reel-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background-color: var(--color-text);
+}
+
+/* The video fades into the page's own background, and the text sits on the fade */
+.reel-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 96px 88px 24px 24px;
+  /* Solid behind the text in the corner, lighter over the rest so the game stays visible */
+  background:
+    radial-gradient(ellipse 72% 98% at 0 100%, var(--color-bg) 45%, transparent),
+    linear-gradient(to top, var(--color-bg) 18%, transparent 65%);
+  pointer-events: none;
+}
+
+.reel-link {
+  display: inline-block;
+  color: var(--color-accent);
+  font-family: 'Jersey 20', 'Poppins', sans-serif;
+  font-size: 40px;
+  line-height: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  pointer-events: auto;
+}
+
+.reel-description {
+  margin-top: 8px;
+}
+
+/* Homepage titles */
+.fancy-header h3 {
+  margin: 28px 0 12px;
+  font-size: 40px;
+  line-height: 1.2;
+  line-height: 1.4;
+}
+
+.project-text .event-title {
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* Double frame in the game's own color, as on the gameplay GIFs */
+.projects .project-img-container {
+  box-sizing: border-box;
+  border: 4px solid var(--frame, var(--color-accent));
+  outline: 3px solid #111;
+}
+
+.projects .image-cover {
+  display: block;
+  border-radius: 0;
+}
+
+/* What a job led to, below its company */
+.impact {
+  margin-top: 4px;
+  color: var(--color-text-muted);
+}
+
+/* Homepage skills */
+.skill-areas {
+  list-style: none;
+  margin: 0 0 36px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.skill-areas li {
+  padding: 4px 12px;
+  border: 1px solid var(--color-hover-bg);
+  background-color: var(--color-surface);
+}
+
+/* One panel per group, so it's clear which icons belong together */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.skill-group {
+  padding: 16px 12px 20px;
+  border: 1px solid var(--color-hover-bg);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.skill-group .tech-group-name {
+  margin-bottom: 16px;
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.skills .tech-list {
+  gap: 16px 0;
+}
+
+.skills .tech-list li {
+  width: 80px;
+}
+
+.skills .tech-icon,
+.skills .tech-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.skills .tech-name {
+  font-size: 12px;
+}
+
+/* Last thing on every page */
+.contact {
+  padding: 56px 0 40px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.contact a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact a:hover {
+  color: var(--color-accent);
+}
+
+/* Project cards (projects page) */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hover-bg);
+  border-radius: 8px;
+}
+
+.card:hover {
+  border-color: var(--color-text-muted);
+}
+
+.card-image {
+  display: block;
+  position: relative;
+  aspect-ratio: 5 / 4;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* The whole image is shown. If the box is taller, a blurred copy fills the rest. */
+.card-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-image .card-image-blur {
+  object-fit: cover;
+  filter: blur(16px) brightness(0.6);
+  transform: scale(1.15);
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.card-heading h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.card-heading h2 a,
+.card-links a {
+  color: var(--color-accent);
+}
+
+.card-date {
+  color: var(--color-text-muted);
+}
+
+/* A solid label, so an award never looks like a link or a project name */
+.award {
+  width: fit-content;
+  padding: 2px 10px;
+  background-color: #f0ad3e;
+  color: #1d1a14;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.highlights {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.highlights li + li {
+  margin-top: 4px;
+}
+
+.card-footer {
+  margin-top: auto; /* sits level with the bottom of the image */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.tech-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tech-list li {
+  position: relative;
+}
+
+.tech-icon,
+.tech-icon svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+/* Set on the svg itself, so every browser repaints it when the theme changes */
+.tech-icon svg {
+  fill: var(--color-icon);
+}
+
+/* Project detail pages: every tool gets the same cell, so long names don't change the spacing */
+.tech-list-named {
+  justify-content: center;
+  gap: 16px 8px;
+}
+
+.tech-list-named li {
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.tech-list-named .tech-icon svg {
+  fill: var(--color-text-muted);
+}
+
+.tech-name {
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Wide enough for one large group, or two small ones, per row */
+.tech-groups {
+  max-width: 640px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px 48px;
+}
+
+.tech-group-name {
+  margin-bottom: 12px;
+  color: var(--color-text-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.project-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.project-header h1 {
+  font-size: 56px;
+  margin: 30px 0 0;
+  line-height: 1.2;
+}
+
+.project-header img {
+  width: 100%;
+  max-width: 640px;
+}
+
+.project-date {
+  margin-top: -8px;
+  color: var(--color-text-muted);
+}
+
+.project-pitch {
+  max-width: 60ch;
+  margin-top: 8px;
+  text-wrap: balance;
+}
+
+.project-header > .tech-list,
+.tech-groups {
+  margin-top: 12px;
+}
+
+@media (min-width: 760px) {
+  .card {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  /* At least 5:4. When the text is taller, the image box stretches to match it. */
+  .card-image {
+    width: 300px;
+    flex-shrink: 0;
+    aspect-ratio: auto;
+    min-height: 240px;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 0 12px;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .hero-photo {
+    width: 160px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .history {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .history .date-range {
+    justify-content: start;
+  }
+}
+
+.markdown {
+  overflow-wrap: anywhere;
+}
+
+.markdown img,
+.markdown video,
+.markdown iframe {
+  max-width: 100%;
+}
+
+.markdown pre {
+  overflow-x: auto;
+}
+
+/* Framed gameplay GIFs. The double frame follows the game's itch.io page. */
+.gif-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 32px 24px;
+  margin: 28px 0 40px;
+}
+
+.markdown .gif-card {
+  margin: 0;
+  padding: 3px; /* room for the outer line */
+}
+
+.markdown .gif-card :is(img, video) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 4px solid var(--frame);
+  outline: 3px solid #111;
+}
+
+.gif-card figcaption {
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+.gif-card strong {
+  display: block;
+  color: color-mix(in srgb, var(--frame) var(--frame-label), #111);
+}
+
+@media (max-width: 600px) {
+  .gif-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .gif-card {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .gif-card figcaption {
+    margin-top: 0;
+  }
+}
+
+/* Theme switch in the navigation */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.theme-toggle {
+  display: flex;
+  padding: 4px;
+  margin: -4px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--color-accent);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Shows the theme you would switch to */
+.icon-sun,
+:root[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Hand-arranged art. Each image's width is set in the page's Markdown. */
+.markdown .art {
+  max-width: 100%;
+  margin: 0;
+}
+
+.markdown > .art {
+  margin-top: 24px;
+}
+
+.markdown .art img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+.art figcaption {
+  white-space: nowrap;
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.art-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.art-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .art-row {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+/* Course type on the education page */
+.tag {
+  display: inline-block;
+  white-space: nowrap;
+  box-sizing: border-box;
+  width: 82px; /* same width for both types, so course names line up */
+  margin-right: 8px;
+  padding: 1px 0;
+  text-align: center;
+  border: 1px solid var(--color-hover-bg);
+  border-radius: 4px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.tag-elective {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Keep whole words in tables, so narrow screens shrink the number columns first */
+.markdown table {
+  overflow-wrap: normal;
+}
+
+@media (max-width: 600px) {
+  .markdown th,
+  .markdown td {
+    width: auto;
+    padding: 6px 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tag {
+    display: block;
+    margin: 2px 0 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tech-list-named {
+    gap: 16px 4px;
+  }
+
+  .tech-list-named li {
+    width: 76px;
+  }
+
+  .tech-name {
+    font-size: 12px;
+  }
+}
+
+/* Pixel type is narrower, so page titles can be larger */
+.page-content > div > h1 {
+  font-size: 52px;
+  line-height: 1;
+  margin: 30px 0 16px;
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  .project-header h1,
+  .page-content > div > h1 {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
+  .skills .tech-list li {
+    width: 72px;
+  }
+}
+
+/* CV page */
+.cv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  padding: 3px; /* room for the outer line */
+}
+
+.cv-card {
+  display: block;
+  text-align: center;
+}
+
+.cv-card img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  margin-top: 14px;
+  border: 4px solid var(--frame);
+  outline: 3px solid #111;
+}
+
+.cv-card strong {
+  display: block;
+  color: color-mix(in srgb, var(--frame) var(--frame-label), #111);
+  font-size: 18px;
+}
+
+.cv-card span {
+  color: var(--color-text-muted);
+}
+
+.cv-viewer {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* The viewer covers the page, so the page behind it needs no scrollbar */
+html:has(.cv-viewer[open]) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.cv-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px;
+}
+
+.cv-viewer-bar strong {
+  margin-right: auto;
+}
+
+.cv-viewer-close {
+  padding: 6px 16px;
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cv-viewer iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .cv-grid {
+    gap: 20px;
+  }
+
+  .cv-card strong {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .reel-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .reel-button svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .reel-previous,
+  .reel-next {
+    margin-top: -26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .reel-caption {
+    padding: 40px 48px 12px 12px;
+    font-size: 12px;
+  }
+
+  .reel-link {
+    font-size: 24px;
+    text-underline-offset: 3px;
+  }
+
+  .reel-description {
+    display: none;
+  }
+
+  .reel-toggle {
+    bottom: 4px;
+  }
 }

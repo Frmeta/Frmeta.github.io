@@ -7,10 +7,7 @@
   </a>
 
   <!-- Navigation Content -->
-  <div style="
-    display: flex;
-    gap: 20px;
-  ">
+  <div class="nav-links">
     {{ range .Site.Menus.main }}
       {{ $isActive := $.IsMenuCurrent "main" . }}
       {{ if not $isActive }}
@@ -22,5 +19,9 @@
       </a>
 
     {{ end }}
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+    </button>
   </div>
 </nav>

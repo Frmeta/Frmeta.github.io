@@ -1,9 +1,19 @@
 ---
 
 title: Sukebat!
-description: Action-roguelite where you defeat enemies by knocking everything around you, including your own head. 4th place at Gameseed 2026
+description: Action-roguelite where you defeat enemies by knocking everything around you, including your own head.
 image: sukebat.png
+frame: "#f08a1d" # homepage frame color
 date: 2026-07-04
+role: Game Designer
+teamSize: 10
+award: 4th of 195, Gameseed 2026
+tech: [Godot, Figma]
+play: https://viscasa.itch.io/sukebat
+highlights:
+  - Helped design enemy behavior and advised on ideas
+  - Demoed at IGDX 2026 in Bali and gathered feedback
+  - Contributed to the pitch deck
 ---
 
 {{< yt src="https://www.youtube.com/watch?v=-0NN4uXxKq4" >}}
@@ -16,15 +26,7 @@ Submission to [Gameseed 2026 (PC)](https://itch.io/jam/gameseed-2026-pc).
 - Theme: So Absurd, It's Cool
 - Result: 4th place out of 195 submitted games
 
-## My Contributions
-- game designer: ideation, enemy behaviour, and gathering feedback
-- advised the team with ideas & suggestions during development
-- contributed to the pitch deck
-- introduced the game to visitors at IGDX 2026 Bali & gathered live playtest feedback
-
 ## Team
-Team size: 10
-
 **Game Designer**
 - Fredo Melvern Tanzil
 
@@ -42,9 +44,6 @@ Team size: 10
 
 **Sound Engineer**
 - Davin Edbert (also 3D artist)
-
-Tech Stack:
-- Godot
 
 Instagram posts:
 - [Kemahasiswaan CSUI: 4th Place Best PC Game, Gameseed 2026](https://www.instagram.com/p/DgEelV-Tpxv/)

@@ -1,0 +1,12 @@
+{{/* One image at a hand-picked width. pixel="true" keeps enlarged pixel art sharp. */}}
+{{ $src := .Get "src" }}
+{{ $image := .Page.Resources.GetMatch $src }}
+{{ if not $image }}{{ errorf "art: %q not found in %s" $src .Page.File.Path }}{{ end }}
+{{ $caption := .Get "caption" }}
+{{ $width := $image.Width }}
+{{ $height := $image.Height }}
+{{ if gt $width 1800 }}{{ $image = $image.Resize "1776x webp q85" }}{{ end }}
+<figure class="art" style="width: {{ .Get "width" }}">
+  <img src="{{ $image.RelPermalink }}" width="{{ $width }}" height="{{ $height }}" alt="{{ .Get "alt" | default $caption }}" loading="lazy"{{ if eq (.Get "pixel") "true" }} class="pixel-art"{{ end }}>
+  <figcaption>{{ $caption }}</figcaption>
+</figure>

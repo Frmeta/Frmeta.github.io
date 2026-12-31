@@ -1,0 +1,116 @@
+{{/* Plays every video in assets/videos/project-reel, one after another: featured projects first, in the
+     order of data/featured-projects.toml, then the rest from newest to oldest.
+     To add one, put an MP4 there and name it after the project's title or folder:
+     waste-crusher.mp4 (an ending of "-gameplay" is ignored). */}}
+{{ $projects := where site.RegularPages "Section" "project" }}
+{{ $items := slice }}
+{{ range resources.Match "videos/project-reel/*.mp4" }}
+  {{ $video := . }}
+  {{ $name := path.Base .Name | strings.TrimSuffix ".mp4" | strings.TrimSuffix "-gameplay" }}
+  {{ $match := false }}
+  {{ range $projects }}
+    {{ $folder := path.Base (strings.TrimSuffix "/" .RelPermalink) }}
+    {{ if or (eq (urlize .Title) $name) (strings.HasSuffix $folder (printf "-%s" $name)) }}{{ $match = . }}{{ end }}
+  {{ end }}
+  {{ if $match }}
+    {{ $items = $items | append (dict "date" $match.Date "page" $match "video" $video) }}
+  {{ else }}
+    {{ warnf "Homepage videos: no project matches %q, so it is not shown. Name the file after the project's title." $video.Name }}
+  {{ end }}
+{{ end }}
+{{ $rest := sort $items "date" "desc" }}
+{{ $items = slice }}
+{{ $featured := index site.Data "featured-projects" "projects" }}
+{{ range $title := $featured }}
+  {{ range $rest }}{{ if eq .page.Title $title }}{{ $items = $items | append . }}{{ end }}{{ end }}
+{{ end }}
+{{ range $rest }}{{ if not (in $featured .page.Title) }}{{ $items = $items | append . }}{{ end }}{{ end }}
+{{ with $items }}
+{{ $first := index . 0 }}
+<section class="reel" aria-label="Game videos">
+  <div class="reel-screen">
+    <video class="reel-video" src="{{ $first.video.RelPermalink }}" width="1280" height="720" autoplay muted playsinline></video>
+    <div class="reel-caption">
+      <p>Now playing</p>
+      <a class="reel-link" href="{{ $first.page.RelPermalink }}">{{ $first.page.Title }}</a>
+      <p class="reel-description">{{ $first.page.Params.description }}</p>
+    </div>
+    <button type="button" class="reel-button reel-previous" aria-label="Previous video">
+      <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M7 1h2v2H8v1H7v1H6v2h1v1h1v1h1v2H7v-1H6V9H5V8H4V7H3V5h1V4h1V3h1V2h1z"/></svg>
+    </button>
+    <button type="button" class="reel-button reel-next" aria-label="Next video">
+      <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M5 1H3v2h1v1h1v1h1v2H5v1H4v1H3v2h2v-1h1V9h1V8h1V7h1V5H8V4H7V3H6V2H5z"/></svg>
+    </button>
+    <button type="button" class="reel-button reel-toggle" aria-label="Pause video">
+      <svg class="icon-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1h2v1h2v1h1v1h1v1h1v2H9v1H8v1H7v1H5v1H3z"/></svg>
+      <svg class="icon-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>
+    </button>
+    <div class="reel-progress"><span></span></div>
+  </div>
+  <ul class="reel-list" hidden>
+    {{ range . }}<li data-video="{{ .video.RelPermalink }}" data-title="{{ .page.Title }}" data-description="{{ .page.Params.description }}" data-url="{{ .page.RelPermalink }}" data-frame="{{ .page.Params.frame }}"></li>{{ end }}
+  </ul>
+</section>
+<script>
+  (function () {
+    var reel = document.querySelector('.reel');
+    var video = reel.querySelector('.reel-video');
+    var link = reel.querySelector('.reel-link');
+    var description = reel.querySelector('.reel-description');
+    var toggle = reel.querySelector('.reel-toggle');
+    var progress = reel.querySelector('.reel-progress span');
+    var videos = Array.from(reel.querySelectorAll('.reel-list li'));
+    var current = 0;
+    var pausedByVisitor = false;
+    var onScreen = true;
+
+    function play() {
+      var started = video.play();
+      if (started) started.catch(function () {}); // the browser may refuse; the play button still works
+    }
+
+    function show(index) {
+      current = (index + videos.length) % videos.length;
+      var item = videos[current].dataset;
+      video.src = item.video;
+      link.textContent = item.title;
+      link.href = item.url;
+      description.textContent = item.description;
+      if (item.frame) reel.style.setProperty('--frame', item.frame);
+      else reel.style.removeProperty('--frame');
+      progress.style.width = '0';
+      pausedByVisitor = false;
+      play();
+    }
+
+    function drawProgress() {
+      if (video.duration) progress.style.width = 100 * video.currentTime / video.duration + '%';
+      if (!video.paused) requestAnimationFrame(drawProgress);
+    }
+
+    function updateToggle() {
+      toggle.classList.toggle('is-paused', video.paused);
+      toggle.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    }
+
+    video.addEventListener('play', function () { updateToggle(); drawProgress(); });
+    video.addEventListener('pause', updateToggle);
+    video.addEventListener('ended', function () { show(current + 1); });
+    toggle.addEventListener('click', function () {
+      pausedByVisitor = !video.paused;
+      if (video.paused) play(); else video.pause();
+    });
+    reel.querySelector('.reel-previous').addEventListener('click', function () { show(current - 1); });
+    reel.querySelector('.reel-next').addEventListener('click', function () { show(current + 1); });
+
+    // Rest while scrolled out of view, and carry on when it is back.
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      if (!onScreen) video.pause();
+      else if (!pausedByVisitor) play();
+    }).observe(video);
+
+    show(0);
+  })();
+</script>
+{{ end }}

@@ -1,3 +1,6 @@
+# Change to true to bring the Achievement section back to the homepage.
+show = false
+
 [[items]]
 title = "4th Place Gameseed 2026"
 description = "Our team's game, Sukebat!, placed 4th out of 195 submitted games"
@@ -8,10 +11,10 @@ url = "/project/2026-07-04-sukebat"
 title = "TOP 40 Gimersia Game Jam 2025 Competition"
 description = "Achieved a Top 40 as a solo developer"
 dateRange = "Nov 2025"
-url = "/project/2025-12-20-synthetica"
+url = "/project/2025-11-synthetica"
 
 [[items]]
 title = "Gemastik Game Development 2024 Finalist"
-description = "Out of entries nationwide, our team's game achieved top 20 finalists"
+description = "Our team's game reached the national Top 20 of 206 teams"
 dateRange = "Mar-Sep 2024"
 url = "/project/2024-09-22-doni-mas"

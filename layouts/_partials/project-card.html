@@ -1,0 +1,31 @@
+{{/* Context: a project page */}}
+{{ $image := .Resources.GetMatch .Params.image }}
+<article class="card">
+  <a href="{{ .RelPermalink }}" class="card-image" tabindex="-1" aria-hidden="true">
+    {{ with $image }}<img class="card-image-blur" src="{{ .RelPermalink }}" alt="" loading="lazy">
+    <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">{{ end }}
+  </a>
+  <div class="card-body">
+    <div class="card-heading">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <span class="card-date">{{ .Date.Format "Jan 2006" }}</span>
+    </div>
+    <p>{{ .Params.description }}</p>
+    {{ with .Params.award }}<p class="award">{{ . }}</p>{{ end }}
+    {{ partial "project-role.html" . }}
+    {{ with .Params.highlights }}
+    <ul class="highlights">
+      {{ range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{ end }}
+    <div class="card-footer">
+      <div class="card-links">
+        {{ with .Params.play }}<a href="{{ . }}">Play</a>{{ end }}
+        {{ with .Params.website }}<a href="{{ . }}">Website</a>{{ end }}
+        {{ with .Params.source }}<a href="{{ . }}">Source</a>{{ end }}
+        <a href="{{ .RelPermalink }}" aria-label="Details about {{ .Title }}">Details →</a>
+      </div>
+      {{ partial "tech-list.html" (dict "tech" .Params.tech "iconOnly" true) }}
+    </div>
+  </div>
+</article>

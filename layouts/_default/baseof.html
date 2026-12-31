@@ -1,8 +1,30 @@
 <!doctype html>
-<html>
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8">
-    <title>Fredo's Portofolio</title>
+    <script>
+      // Dark by default. Runs before the page is drawn, so a saved light theme never flashes dark.
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (error) {}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{ $title := printf "%s | %s" .Title .Site.Title }}
+    {{ if .IsHome }}{{ $title = printf "%s | Game Developer & Software Engineer" .Site.Title }}{{ end }}
+    {{ $description := .Params.description | default "Portfolio of Fredo Melvern Tanzil: games, software projects and experience." }}
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ $description }}">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ .Permalink }}">
+    {{ $image := "img/jewel.jpg" | absURL }}
+    {{ with .Params.image }}{{ with $.Resources.GetMatch . }}{{ $image = .Permalink }}{{ end }}{{ end }}
+    <meta property="og:image" content="{{ $image }}">
+    <meta name="twitter:card" content="summary_large_image">
 
 
     {{ $style := resources.Get "css/main.css" }}
@@ -27,38 +49,30 @@
     ">
 
     
-      <div style="
-      width: min(80%, 750px);
-      margin-left: auto;
-      margin-right: auto;
-      margin: 0px 80px 0px 80px;
-
-      /* background-color: rgb(0, 0, 0); */
-
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;">
+      <div class="page">
 
         {{ partial "navigation.html" . }}
 
-        <div style="
-        width: 100%;
-        max-width: 700px;
-        margin-left: auto;
-        margin-right: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;">
+        <div class="page-content">
             {{ block "main" . }}
             {{ end }}
         </div>
 
-        <div style="height: 200px; width: 100%;"></div>
+        <footer class="contact">
+            Contact me: <a href="mailto:fredotanzil@gmail.com">fredotanzil@gmail.com</a>
+        </footer>
       </div>
     </div>
 
     <script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        try {
+          localStorage.setItem('theme', theme);
+        } catch (error) {}
+      });
+
       document.querySelectorAll('a[href]').forEach(function (link) {
         var href = link.getAttribute('href');
         if (!href || href.startsWith('#')) {

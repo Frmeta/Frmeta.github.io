@@ -3,6 +3,7 @@ title: Game Programmer Intern
 date: 2025-01-15
 description: Ikadev Studio
 dateRange: Jan-Apr 2025
+impact: "Developed Godot object pooling and a dynamic pronoun system, plus a debug tool for testing minigames directly."
 ---
 
 {{< img src="ikadev.png" width="100%" >}}

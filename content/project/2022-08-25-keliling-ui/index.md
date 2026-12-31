@@ -4,16 +4,21 @@ title: Keliling UI
 description: 2D side-scrolling arcade game
 image: keliling-ui.png
 date: 2022-08-25
+role: Solo Developer
+teamSize: 1
+tech: [Unity, Aseprite]
+play: https://redorange.itch.io/keliling-ui
+highlights:
+  - Designed two-way combat, where players stomp enemies from above or headbutt them from below
+  - Programmed random obstacle and coin spawning, with touch and keyboard controls
 ---
 
 {{< mp4 src="keliling-ui.mp4" >}}
 Playable build: [https://redorange.itch.io/keliling-ui](https://redorange.itch.io/keliling-ui)
 
-Keliling UI is a mobile-friendly 2D pixel art arcade game. It reimagines the iconic University of Indonesia landscape through a retro lens, challenging players to navigate a randomized obstacle course using a versatile "stomp" combat system.
+Keliling UI is a mobile-friendly 2D pixel art arcade game. It reimagines the iconic Universitas Indonesia landscape through a retro lens, challenging players to navigate a randomized obstacle course using a versatile "stomp" combat system.
 
-Team size: 1
-
-## My Contributions
+## How I Made It
 Game Design
 
 Designed a dual-directional combat system where players can defeat enemies by jumping on them from above or "headbutting" flying enemies from below.
@@ -30,7 +35,4 @@ Scripted a procedural generation system that instantiates obstacle and coin pref
 
 Built a foundational coin collection system with real-time HUD updates.
 
-
-Tech Stack:
-- Unity C#
 

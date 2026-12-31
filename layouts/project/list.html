@@ -1,35 +1,14 @@
 {{ define "main" }}
 <div>
     <div class="fancy-header">
-        <h3>Projects</h3>
+        <h3>{{ .Title }}</h3>
     </div>
-    <div class="histories">
+    <div class="cards">
         {{ range sort (where .Site.RegularPages "Section" "project") "Date" "desc" }}
-            {{ if not (hasPrefix .File.Path "project/hidden/") }}
-                {{ $imageSrc := .Params.image }}
-                {{ if not (hasPrefix $imageSrc "/") }}
-                    {{ with .Resources.GetMatch $imageSrc }}
-                        {{ $imageSrc = .RelPermalink }}
-                    {{ else }}
-                        {{ $imageSrc = printf "%s../%s" .RelPermalink $imageSrc }}
-                    {{ end }}
-                {{ end }}
-                <div class="history" style="margin-bottom: 15px">
-                    <div class="date-range">
-                        <p>{{ .Date.Format "Jan 2006" }}</p>
-                    </div>
-                    <div class="project-img-container-small">
-                        <img class="image-cover" src="{{ $imageSrc }}" alt="{{ .Title }} thumbnail">
-                    </div>
-                    <div class="event">
-                        <a href="{{ .RelPermalink }}" class="event-title">{{ .Title }}</a>
-
-                        <p>{{ .Params.description }}</p>
-                    </div>
-                </div>
+            {{ if not (hasPrefix (replace .File.Path "\\" "/") "project/hidden/") }}
+                {{ partial "project-card.html" . }}
             {{ end }}
         {{ end }}
     </div>
 </div>
-
 {{ end }}

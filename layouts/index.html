@@ -6,49 +6,20 @@
     gap:30px;
 ">
 
-    <!-- Bio Section -->
-    <div class="screen-adaptive" style="
-    display: flex;
-    gap: 50px;
-    padding: 0 30px;
-    align-items: center;
-    ">  
-        <div style="
-        max-width: 180px;
-        flex-shrink: 0;
-        
-        /* display:flex; */
-        /* flex-direction:column 
-        align-items: center; */
-        /* justify-content:center; */
-        ">
-            <img src="/img/jewel.jpg" style="width: 100%; height: auto">
-        </div>
-        
-        
-        <div style="
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        ">
-            
+    <!-- Intro Section -->
+    <div class="hero">
+        <img class="hero-photo" src="/img/jewel.jpg" alt="Fredo Melvern Tanzil">
+        <div class="hero-text">
+            <h1>Fredo Melvern Tanzil</h1>
+            <p class="hero-role">Game Developer & Software Engineer</p>
             <p>
-                Hi, I'm Fredo Melvern Tanzil. I'm a Computer Science graduate of Universitas Indonesia (Summa Cum Laude, GPA 3.93/4.00), specializing in Game Development & Computer Graphics. I’m passionate at bridging the gap between technical complexity and creative ideas.
-                
+                I build games in Godot and Unity, and backend services in Spring Boot. I've made more than 10 games, often as team lead, and wrote my thesis on 3D character animation with neural networks.
             </p>
-            <br>
-            <p>
-                Relevant coursework: Data Structures & Algorithms, Software Engineering, Databases, Cloud Computing, Game Development, Computer Vision, and Deep Learning. Academic transcript available upon request.
-            </p>
-            <br>
-            <p>
-                Contact me: fredotanzil@gmail.com
-            </p>
-            <br>
-            <div style="
-            display: flex;
-            gap: 20px;
-            ">
+            <div class="hero-buttons">
+                <a class="button button-main" href="/project/">View projects</a>
+                <a class="button" href="/cv/">View CV</a>
+            </div>
+            <div class="hero-socials">
                 <a target="_blank" href="mailto:fredotanzil@gmail.com">
                     <img src="/svg/gmail.svg" alt="gmail" width="20" height="20">
                 </a>
@@ -65,80 +36,11 @@
                     <img src="/svg/ig.svg" alt="Instagram" width="20" height="20">
                 </a>
             </div>
-            
         </div>
     </div>
 
-
-
-    <!-- Skill Section -->
-    <div>
-        <div class="fancy-header">
-            <h3>
-                Skills
-            </h3>
-        </div>
-        <ul style="text-align: center; list-style-type: none;">
-            <li>Programming</li>
-            <li>Game Development</li>
-            <li>Computer Graphics</li>
-            <li>Software Engineering</li>
-            <li>Project Management</li>
-            <li>AI/ML</li>
-        </ul>
-    </div>
-
-
-
-
-
-
-    <!-- Featured Projects Section -->
-    <div>
-        <div class="fancy-header">
-            <h3>Projects</h3>
-        </div>
-        <div>
-            <div class="projects">
-                {{ $allProjects := where .Site.RegularPages "Section" "project" }}
-                {{ $featuredProjects := index .Site.Data "featured-projects" "projects" }}
-
-                {{ range $featuredTitle := $featuredProjects }}
-                    {{ range first 1 (where $allProjects "Title" $featuredTitle) }}
-                        {{ if and (not (hasPrefix .File.Path "project/hidden/")) (isset .Params "image") (isset .Params "description") }}
-                            {{ $imageSrc := .Params.image }}
-                            {{ $imageSrc = printf "%s%s" .RelPermalink $imageSrc }}
-                        <div class="project">
-                            <div class="project-img-container">
-                                <img class="image-cover" src="{{ $imageSrc }}" alt="{{ .Title }} thumbnail">
-                            </div>
-                            <div class="project-text">
-                                <a href="{{ .Permalink }}"><p class="event-title">{{ .Title }}</p></a>
-                                <p>{{ .Params.description }}</p>
-                            </div>
-                        </div>
-                        {{ end }}
-                    {{ end }}
-                {{ end }}
-            </div>
-
-            <div style="
-            margin-top: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            ">
-                <a href="/project" class="event-title" style="
-                text-align: center;
-                ">
-                    See All
-                </a>
-            </div>
-            
-
-        </div>
-    </div>
-
+    <!-- Game Videos Section -->
+    {{ partial "game-reel.html" . }}
 
     <!-- Experience Section -->
     <div>
@@ -157,6 +59,7 @@
                             <a href="{{ .Permalink }}" class="event-title">{{ .Title }}</a>
 
                             <p>{{ .Params.description }}</p>
+                            {{ with .Params.impact }}<p class="impact">{{ . }}</p>{{ end }}
                         </div>
                     </div>
                 {{ end }}
@@ -164,7 +67,74 @@
         </div>
     </div>
 
+    <!-- Featured Projects Section -->
+    <div>
+        <div class="fancy-header">
+            <h3>Projects</h3>
+        </div>
+        <div>
+            <div class="projects">
+                {{ $allProjects := where .Site.RegularPages "Section" "project" }}
+                {{ $listedCount := 0 }}
+                {{ range $allProjects }}
+                    {{ if not (hasPrefix (replace .File.Path "\\" "/") "project/hidden/") }}{{ $listedCount = add $listedCount 1 }}{{ end }}
+                {{ end }}
+                {{ $featuredProjects := index .Site.Data "featured-projects" "projects" }}
 
+                {{ range $featuredTitle := $featuredProjects }}
+                    {{ range first 1 (where $allProjects "Title" $featuredTitle) }}
+                        {{ if and (not (hasPrefix .File.Path "project/hidden/")) (isset .Params "image") (isset .Params "description") }}
+                            {{ $imageSrc := .Params.image }}
+                            {{ $imageSrc = printf "%s%s" .RelPermalink $imageSrc }}
+                        <div class="project">
+                            <div class="project-img-container"{{ with .Params.frame }} style="--frame: {{ . | safeCSS }}"{{ end }}>
+                                <img class="image-cover" src="{{ $imageSrc }}" alt="{{ .Title }} thumbnail">
+                            </div>
+                            <div class="project-text">
+                                <a href="{{ .Permalink }}"><p class="event-title">{{ .Title }}</p></a>
+                                <p>{{ .Params.description }}</p>
+                                {{ with .Params.award }}<p class="award">{{ . }}</p>{{ end }}
+                            </div>
+                        </div>
+                        {{ end }}
+                    {{ end }}
+                {{ end }}
+            </div>
+
+            <div style="
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            ">
+                <a href="/project" class="event-title" style="
+                text-align: center;
+                ">
+                    See all {{ $listedCount }} projects
+                </a>
+            </div>
+            
+
+        </div>
+    </div>
+
+    <!-- Skill Section -->
+    <div>
+        <div class="fancy-header">
+            <h3>Skills</h3>
+        </div>
+        <ul class="skill-areas">
+            {{ range .Site.Data.skills.areas }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        <div class="skills">
+            {{ range .Site.Data.skills.groups }}
+                <div class="skill-group">
+                    <p class="tech-group-name">{{ .name }}</p>
+                    {{ partial "tech-list.html" (dict "tech" .tech "iconOnly" false) }}
+                </div>
+            {{ end }}
+        </div>
+    </div>
 
     <!-- Education Section -->
     <div>
@@ -189,8 +159,9 @@
             </div>
         </div>
     </div>
-    
-    <!-- Achievement Section -->
+
+    <!-- Achievement Section (switched on or off in data/achievements.toml) -->
+    {{ if .Site.Data.achievements.show }}
     <div>
         <div class="fancy-header">
             <h3>Achievement</h3>
@@ -213,6 +184,7 @@
             </div>
         </div>
     </div>
+    {{ end }}
 
 </div>
 

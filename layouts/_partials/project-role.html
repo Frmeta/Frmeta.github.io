@@ -1,0 +1,4 @@
+{{/* Context: a project page. Shows "Role · Team of N". */}}
+{{ with .Params.role }}
+<p class="project-role"><strong>{{ . }}</strong>{{ with $.Params.teamSize }}{{ if gt . 1 }} · Team of {{ . }}{{ end }}{{ end }}</p>
+{{ end }}

@@ -3,8 +3,16 @@
 title: Cosmic Conquest
 description: Vertically scrolling shooter with endless level & boss fights
 image: cosmic-conquest.png
+frame: "#e05ad0" # homepage frame color
 
 date: 2023-05-20
+role: Team Lead, Game Designer & Programmer
+teamSize: 2
+tech: [Unity, Figma]
+play: https://redorange.itch.io/cosmicconquest
+highlights:
+  - Designed and programmed the endless levels, 2 boss fights and 4 power-ups
+  - Connected the game to Compfest's online leaderboard API
 ---
 
 Trailer:
@@ -12,20 +20,14 @@ Trailer:
 
 Playable build: [https://redorange.itch.io/cosmicconquest](https://redorange.itch.io/cosmicconquest)
 
-A project for [Compfest playground](compfest.id/playground) (currently unavailable), equipped with online leaderboard.
+A project for Compfest Playground (no longer available), equipped with online leaderboard.
 
 
-Team size: 2
-
-My contributions:
-- game designer
-- game programmer
-- backend (connect the game to Compfest leaderboard's API)
+Other things I did:
 - project manager
 - trailer video editor
 
-Tech Stack:
-- Unity C#
+Other tools:
 - Google Docs (project management)
 - Postman
 

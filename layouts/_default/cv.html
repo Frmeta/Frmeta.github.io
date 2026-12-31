@@ -1,0 +1,76 @@
+{{ define "main" }}
+<div>
+    <div class="fancy-header">
+        <h3>{{ .Title }}</h3>
+    </div>
+    <div class="cv-grid">
+        {{ range .Params.cvs }}
+        {{ $preview := $.Resources.GetMatch .preview }}
+        {{ if not $preview }}{{ errorf "cv: preview %q not found" .preview }}{{ end }}
+        <a class="cv-card" href="{{ .pdf }}" data-name="{{ .name }}" data-link="{{ .name | urlize }}" style="--frame: {{ .color | safeCSS }}">
+            <strong>{{ .name }}</strong>
+            <span>View full screen</span>
+            <img src="{{ $preview.RelPermalink }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}" alt="">
+        </a>
+        {{ end }}
+    </div>
+</div>
+
+<dialog class="cv-viewer" aria-labelledby="cv-viewer-name">
+    <div class="cv-viewer-bar">
+        <strong id="cv-viewer-name"></strong>
+        <button class="cv-viewer-close" type="button">Close</button>
+    </div>
+</dialog>
+
+<script>
+  // Each CV has its own link, such as /cv/#game-developer, which opens it straight away.
+  // Phones can't show a PDF inside a page, so there the link and the card open the PDF itself.
+  (function () {
+    var viewer = document.querySelector('.cv-viewer');
+    var cards = Array.from(document.querySelectorAll('.cv-card'));
+    var canEmbed = navigator.pdfViewerEnabled && window.matchMedia('(min-width: 760px) and (pointer: fine)').matches;
+
+    // Shows the CV named in the address, or none
+    function showLinked() {
+      var card = cards.find(function (card) { return '#' + card.dataset.link === location.hash; });
+      if (card && !canEmbed) {
+        location.replace(card.href);
+        return;
+      }
+
+      // A new frame each time, so the PDFs don't add steps to the Back button
+      var oldFrame = viewer.querySelector('iframe');
+      if (oldFrame) oldFrame.remove();
+      if (!card) {
+        viewer.close();
+        return;
+      }
+
+      var frame = document.createElement('iframe');
+      frame.title = 'CV - ' + card.dataset.name;
+      frame.src = card.href + '#navpanes=0&view=FitH';
+      viewer.append(frame);
+      viewer.querySelector('#cv-viewer-name').textContent = frame.title;
+      if (!viewer.open) viewer.showModal();
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener('click', function (event) {
+        if (!canEmbed || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        location.hash = card.dataset.link;
+      });
+    });
+
+    viewer.querySelector('.cv-viewer-close').addEventListener('click', function () { viewer.close(); });
+    viewer.addEventListener('close', function () {
+      if (!location.hash) return;
+      history.replaceState(null, '', location.pathname);
+      showLinked();
+    });
+    window.addEventListener('hashchange', showLinked);
+    if (location.hash) showLinked();
+  })();
+</script>
+{{ end }}

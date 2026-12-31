@@ -1,0 +1,14 @@
+{{/* Context: dict "tech" <list of names> "iconOnly" <bool>. Not iconOnly: larger icons with names below. */}}
+{{ $iconOnly := .iconOnly }}
+{{ with .tech }}
+<ul class="tech-list{{ if not $iconOnly }} tech-list-named{{ end }}" aria-label="Tech stack">
+  {{ range $name := . }}
+    {{ $icon := index site.Data.tech $name }}
+    <li{{ if and $iconOnly $icon }} title="{{ $name }}"{{ end }}>
+      {{- with $icon -}}
+        <span class="tech-icon">{{ (resources.Get (printf "icons/%s.svg" .)).Content | safeHTML }}</span>
+      {{- end -}}
+      <span class="{{ if and $iconOnly $icon }}visually-hidden{{ else }}tech-name{{ end }}">{{ $name }}</span></li>
+  {{ end }}
+</ul>
+{{ end }}

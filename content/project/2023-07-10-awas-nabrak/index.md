@@ -5,6 +5,14 @@ description: A traffic sign placement puzzle game designed to teach road safety 
 image: awas-nabrak.png
 
 date: 2023-07-10
+role: Team Lead, Game Programmer & Designer
+teamSize: 3
+award: Participant, Gemastik 2023
+tech: [Unity, Figma]
+play: https://redorange.itch.io/dsld
+highlights:
+  - Programmed everything in the game
+  - Designed some of the levels
 ---
 
 
@@ -12,17 +20,9 @@ Playable build: [https://redorange.itch.io/dsld](https://redorange.itch.io/dsld)
 
 Submission to Gemastik Game Development 2023.
 
-Team size: 3
-
 Supervisor:
 - Daya Adianto, S.Kom., M.Kom
 
-My contributions:
-- game designer
-- game programmer: programmed everything in the game
-- game designer: design some levels
-
-Tech Stack:
-- Unity C#
+Other tools:
 - Postman
 - Google Docs (project management)

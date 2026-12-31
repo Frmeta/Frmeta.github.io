@@ -1,0 +1,29 @@
+# Homepage skills. `areas` are shown as words.
+areas = ["Software Engineering", "Game Development", "Computer Graphics", "Project Management", "AI/ML"]
+
+# Tech groups are shown as icons with names. Every name needs an icon in tech.toml.
+# Kept short on purpose. Also available: scikit-learn, JavaScript, TypeScript, HTML, CSS, Aseprite, Krita,
+# FastAPI, Django, MySQL, NumPy, Jupyter, Postman, Notion.
+[[groups]]
+name = "Programming"
+tech = ["C++", "C#", "Python", "Java"]
+
+[[groups]]
+name = "Games & graphics"
+tech = ["Godot", "Unity", "Raylib", "Blender"]
+
+[[groups]]
+name = "Backend"
+tech = ["Spring Boot", "PostgreSQL", "MongoDB", "Redis"]
+
+[[groups]]
+name = "ML"
+tech = ["PyTorch", "TensorFlow"]
+
+[[groups]]
+name = "Cloud"
+tech = ["Docker", "AWS", "GCP"]
+
+[[groups]]
+name = "Tools"
+tech = ["Git", "Figma"]

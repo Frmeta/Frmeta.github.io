@@ -1,18 +1,25 @@
 {{ define "main" }}
 <div>
-    <h1>{{ .Title }}</h1>
-    <p class="date-range" style="justify-content:start">{{ .Date.Format "Jan 2006" }}</p>
-    <br>
-    <div style="
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    ">
-        <img width=80% src="{{ .Params.image }}" alt="{{ .Title }} thumbnail">
-    </div>
-    <br>
-    <p>{{ .Params.description }}</p>
+    <header class="project-header">
+        <h1>{{ .Title }}</h1>
+        <p class="project-date">{{ .Date.Format "Jan 2006" }}</p>
+        <img src="{{ .Params.image }}" alt="{{ .Title }} thumbnail">
+        <p class="project-pitch">{{ .Params.description }}</p>
+        {{ with .Params.award }}<p class="award">{{ . }}</p>{{ end }}
+        {{ partial "project-role.html" . }}
+        {{ with .Params.techGroups }}
+        <div class="tech-groups">
+            {{ range . }}
+            <div>
+                <p class="tech-group-name">{{ .name }}</p>
+                {{ partial "tech-list.html" (dict "tech" .tech "iconOnly" false) }}
+            </div>
+            {{ end }}
+        </div>
+        {{ else }}
+        {{ partial "tech-list.html" (dict "tech" .Params.tech "iconOnly" false) }}
+        {{ end }}
+    </header>
     <br>
     <hr>
     <br>

@@ -1,0 +1,12 @@
+{{/* A framed GIF or short silent MP4 with a name and one-line caption. color sets the frame and the name. */}}
+{{ $src := .Get "src" }}
+{{ $media := .Page.Resources.GetMatch $src }}
+{{ if not $media }}{{ errorf "gif-card: %q not found in %s" $src .Page.File.Path }}{{ end }}
+<figure class="gif-card" style="--frame: {{ .Get "color" | safeCSS }}">
+  {{ if hasSuffix $src ".mp4" }}
+  <video src="{{ $media.RelPermalink }}" aria-label="{{ .Get "alt" }}" autoplay muted loop playsinline controls></video>
+  {{ else }}
+  <img src="{{ $media.RelPermalink }}" width="{{ $media.Width }}" height="{{ $media.Height }}" alt="{{ .Get "alt" }}" loading="lazy">
+  {{ end }}
+  <figcaption><strong>{{ .Get "name" }}</strong>{{ .Get "text" }}</figcaption>
+</figure>

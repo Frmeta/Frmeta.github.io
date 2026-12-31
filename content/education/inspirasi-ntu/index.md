@@ -1,5 +1,6 @@
 ﻿---
 title: 'INSPIRASI-NTU Summer Program, Sustainability Studies'
+date: 2025-07-03
 description: Nanyang Technological University
 dateRange: Jul 2025
 ---
